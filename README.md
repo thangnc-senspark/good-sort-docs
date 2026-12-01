@@ -100,3 +100,5 @@ Ngoài các handler `cmd` ở trên (giao tiếp qua WebSocket với envelope `r
 | `GET /gsort/level/manifest`   | [get-level-manifest.md](level/get-level-manifest.md)   | Có (`GAME_CLIENT`)   | Lấy manifest level (tên file → md5 nội dung)   |
 
 > 📄 Quy trình đầy đủ client cần thực hiện để lấy & đồng bộ level (build-time + runtime): xem [client-level-sync-flow.md](level/client-level-sync-flow.md).
+>
+> 📄 Quy trình quản lý Level Config / Level Set theo từng bản release (cho level designer, QA): xem [level-config-usage.md](level/level-config-usage.md).
