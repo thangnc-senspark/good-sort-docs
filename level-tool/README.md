@@ -246,7 +246,38 @@ Tab **Level Lab** (trang chủ `/`). Chọn **Môi trường** và điền **Tê
 
 Bên trái là **bàn chơi**: bấm 1 món rồi bấm ô trống ở kệ khác. Ô mờ phía trên là tầng kế tiếp, số ở góc là số tầng còn lại. **Bot chơi** / **Bot đi 1 nước** để xem bot giải; **Hoàn tác**, **Chơi lại**; **Ghi kết quả** để lưu ván vừa chơi.
 
-Bên phải có 5 tab con: **Thông số** · **Sửa input** · **Layout** · **Concept** (chọn sprite — mục 9) · **Quản lý & playtest**.
+Bên phải có 7 tab con: **Thông số** · **Mô phỏng** · **Sửa input** · **Layout** · **Concept** (chọn sprite — mục 9) · **Quản lý & playtest** · **Logs** (lịch sử thay đổi của level).
+
+**Mô phỏng**
+
+Cho bot chơi level đang mở nhiều trận để xem **tỉ lệ thắng** và **khi thua thì đã ăn được bao nhiêu % món** (progress at fail, P5 → P95).
+
+![Mô phỏng](images/23-mo-phong.jpg)
+
+1. **Level cần kiểm tra** và phiên bản file. Đổi ở đây thì bàn chơi bên trái đổi theo.
+2. **Số trận bot chơi** — bấm 200 / 1.000 / 5.000 hoặc tự nhập (tối đa 50.000). Nên dùng 1.000 trở lên; càng nhiều trận, số càng ổn định.
+3. **Loại bot** — *Bot giỏi* hoặc *Bot người mới* (xem bảng dưới).
+4. **Swap** — cho bot đổi chỗ 2 món như game từ bản 1.9.6. Mặc định bật.
+5. **Tỉ lệ đi bừa** — bao nhiêu % số nước bot chọn ngẫu nhiên. 0 = luôn đi theo cách của bot, 100 = đi bừa mọi nước. **Thường thì số càng cao, bot càng kém**, nhưng có level bot ở 0% lại thua nhiều hơn vì ván nào cũng kẹt đúng một chỗ.
+6. **Chạy** — khi đang chạy, nút này thành **Dừng**. Vẫn chơi tay hoặc mở level khác được. Bấm Dừng thì bỏ lần chạy đó, kết quả cũ giữ nguyên.
+7. **Kết quả** — số trận thắng, thua, tỉ lệ thắng (kèm sai số), progress trung bình khi thua. Dòng ngay dưới cho biết **lý do thua**: *hết chỗ* (không còn cách tạo match) hoặc *đi vòng* (đi mãi mà không có match nào).
+8. **Ván thua dừng ở đâu** — mỗi cột là một khoảng 5% progress. Cột cao nhất là chỗ bot hay kẹt nhất.
+9. **P5 … P95** — chỉ tính các ván thua. Ví dụ P5 = 22% nghĩa là 5% ván thua dừng ở mức 22% trở xuống. **Copy hàng số** copy progress trung bình rồi P5 → P95, dán thẳng vào Google Sheet.
+
+| | Bot giỏi | Bot người mới |
+|---|---|---|
+| **Cách chơi** | Ghép bộ 3, gom món đã lộ đủ 3, tính xem nên mở kệ nào | Chỉ nhìn món đang lộ: ghép bộ 3, không được thì ghép đôi, không có nữa thì đi bừa |
+| **Nhìn tầng dưới** | 1 tầng kế tiếp | Không |
+| **Tính là đi vòng** | Hơn 60 nước liền không match | Hơn 80 nước liền không match |
+| **Hợp để** | Tìm điểm nghẽn của level | Xem người chơi mới thường dừng ở đâu |
+
+Lưu kết quả:
+
+- Kết quả của file level được **lưu lên server**, cả team cùng thấy, kèm cấu hình, người chạy và thời điểm. Muốn thấy kết quả người khác vừa chạy thì tải lại trang.
+- Mỗi file level **chỉ giữ lần chạy gần nhất**, người chạy sau ghi đè người trước.
+- Đang mở **bản nháp** hoặc **cặp chơi thử từ Pool**: kết quả chỉ hiện trên máy bạn, không lưu.
+- Báo *Level đã sửa sau lần chạy này* nghĩa là số đang hiện là của bản cũ, cần chạy lại.
+- Dưới 20 ván thua thì tool không hiện P5 → P95 vì chưa đủ dữ liệu. Tăng số trận rồi chạy lại.
 
 **Sửa input**
 
@@ -394,10 +425,23 @@ Bot chấm mỗi level bằng cách chơi nhiều ván (bot cẩn thận + bot c
 
 Ngoài ra: **Thời gian ước tính**, **Nước thắng bot**, **Độ phức tạp layout**. Badge *Chưa chấm lại sau khi sửa* nghĩa là điểm đang hiển thị là của bản trước — bấm chấm lại.
 
+**So với tab Mô phỏng** (mục 8.1): các tỉ lệ kẹt ở trên được đo khi bot **không swap**. Muốn ra số tương đương trong Mô phỏng thì **tắt Swap** và chọn:
+
+| Chỉ số kẹt | Cấu hình trong Mô phỏng |
+|---|---|
+| **0%** | Bot giỏi, 0% đi bừa |
+| **10%** | Bot giỏi, 10% đi bừa |
+| **15%** | **Bot người mới**, 15% đi bừa (không phải Bot giỏi 15%) |
+
+Hai bên vẫn lệch nhau chút ít vì bot có yếu tố ngẫu nhiên.
+
 ---
 
 ## 12. Lưu ý & câu hỏi thường gặp
 
+- **Mô phỏng: bật Swap mà bot thua nhiều hơn?** Có thể xảy ra ở một số level, thường do cách bot chọn nước chứ chưa chắc level khó. Chạy thêm một lần tắt Swap để so.
+- **Mô phỏng: số khác dashboard người chơi thật?** Bot không thua vì hết giờ hay bỏ cuộc, còn người chơi thì có. Nên dùng để so các level hoặc các phiên bản với nhau.
+- **Mô phỏng chạy lâu?** Level nhiều kệ và Bot người mới tốn thời gian hơn. Giảm số trận, hoặc cứ để chạy rồi làm việc khác trong tab đó; đóng hoặc tải lại trang thì lần chạy bị mất.
 - **Sửa input "cùng tên" ảnh hưởng nhiều level.** Chỉ muốn sửa cho 1 level thì chọn **Lưu thành file mới**.
 - **Không ghi đè được khi đổi số kệ / số ID** — tên file input gắn với các con số này.
 - **Tạo level xong nhưng game không thấy?** Chưa chọn file trong Level Config hoặc chưa bấm **Apply**.
